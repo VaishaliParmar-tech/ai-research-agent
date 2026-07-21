@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compare Companies — AI Research Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="topnav">
+    <a href="/">Company Report</a>
+    <a href="/compare" class="active">Compare Companies</a>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">AI Research Agent</div>
+    <h1>Competitor Comparison</h1>
+    <p class="sub">Compare two companies head-to-head: market position, strengths, weaknesses, AI opportunities, and which one is more AI-ready — powered by live web search + Gemini.</p>
+  </header>
+
+  <div class="search-card">
+    <form id="compareForm" class="compare-form-row">
+      <div class="compare-form">
+        <input
+          type="text"
+          id="companyAInput"
+          placeholder="e.g. Adani Realty"
+          autocomplete="off"
+          required
+        >
+        <span class="vs">VS</span>
+        <input
+          type="text"
+          id="companyBInput"
+          placeholder="e.g. Prestige Group"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" id="compareBtn">Compare</button>
+      </div>
+    </form>
+    <div class="examples">
+      <span>Try:</span>
+      <button class="chip" data-a="Adani Realty" data-b="Prestige Group">Adani Realty vs Prestige Group</button>
+      <button class="chip" data-a="Sobha" data-b="Brigade Group">Sobha vs Brigade Group</button>
+      <button class="chip" data-a="Puravankara" data-b="Sobha">Puravankara vs Sobha</button>
+      <button class="chip" data-a="Unada Labs" data-b="Sobha">Unada Labs vs Sobha</button>
+    </div>
+  </div>
+
+  <div id="status" class="status hidden"></div>
+
+  <div id="comparison" class="report hidden"></div>
+</div>
+
+<script src="{{ url_for('static', filename='compare.js') }}"></script>
+</body>
+</html>

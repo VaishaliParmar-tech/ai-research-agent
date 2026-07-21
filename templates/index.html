@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Research & Recommendation Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="topnav">
+    <a href="/" class="active">Company Report</a>
+    <a href="/compare">Compare Companies</a>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">AI Research Agent</div>
+    <h1>Company Intelligence Report Generator</h1>
+    <p class="sub">Enter a company name to generate a research-backed overview, business challenges, AI opportunity map, and a personalized CEO pitch — powered by live web search + Gemini.</p>
+  </header>
+
+  <div class="search-card">
+    <form id="searchForm">
+      <input
+        type="text"
+        id="companyInput"
+        placeholder="e.g. Sobha, Prestige Group, Brigade Group, Adani Realty..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit" id="submitBtn">Generate Report</button>
+    </form>
+    <div class="examples">
+      <span>Try:</span>
+      <button class="chip" data-name="Sobha">Sobha</button>
+      <button class="chip" data-name="Prestige Group">Prestige Group</button>
+      <button class="chip" data-name="Brigade Group">Brigade Group</button>
+      <button class="chip" data-name="Puravankara">Puravankara</button>
+      <button class="chip" data-name="Adani Realty">Adani Realty</button>
+      <button class="chip" data-name="Unada Labs">Unada Labs</button>
+    </div>
+  </div>
+
+  <div id="status" class="status hidden"></div>
+
+  <div id="report" class="report hidden"></div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
