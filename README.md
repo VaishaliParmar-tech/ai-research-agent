@@ -1,6 +1,6 @@
 # AI Research & Recommendation Agent
 
-Enter a company name and get a research-backed intelligence report, powered by live web search and Google Gemini.
+Enter a company name and get a research-backed intelligence report, powered by live web search and Groq.
 
 **Live demo:** https://ai-research-agent-djrf.onrender.com/
 
@@ -20,14 +20,13 @@ Enter a company name and get a research-backed intelligence report, powered by l
 
 ## Run it locally
 
-> These steps assume a standard Python web app. Check the file names, variable names and start command against your code.
-
 ### Prerequisites
 
 - Python 3.10 or newer
 - Git
-- A Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
-- A key for the web search service, if the code uses a separate one
+- A Groq API key from the [Groq Console](https://console.groq.com/keys) (or a Gemini key from [Google AI Studio](https://aistudio.google.com/apikey))
+
+Web search uses DuckDuckGo and needs no key.
 
 ### 1. Clone the repository
 
@@ -58,34 +57,36 @@ venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-### 4. Add your API keys
+### 4. Set your API key
 
-Create a file named `.env` in the project folder:
+The app reads environment variables; it does not load a `.env` file.
 
-```env
-GEMINI_API_KEY=your_key_here
+```bash
+# macOS / Linux
+export GROQ_API_KEY="your-key-here"
+
+# Windows (PowerShell)
+$env:GROQ_API_KEY="your-key-here"
 ```
 
-Keep `.env` out of Git by adding it to `.gitignore`.
+Optional: `GROQ_MODEL` (default `openai/gpt-oss-120b`). Without a Groq key, the app uses `GEMINI_API_KEY`.
 
 ### 5. Start the app
 
-Use the command that matches your project:
-
 ```bash
-python app.py                # Flask or plain Python
-uvicorn main:app --reload    # FastAPI
+python app.py
 ```
 
-Open the address shown in the terminal, usually `http://127.0.0.1:5000` (Flask) or `http://127.0.0.1:8000` (FastAPI).
+Open http://127.0.0.1:5000
 
 ## Troubleshooting
 
 - **`ModuleNotFoundError`**: activate the virtual environment and install the dependencies again.
-- **API key error**: check that the variable name in `.env` matches the one your code reads.
+- **Model "does not exist"**: set `GROQ_MODEL` to a model your Groq account can access.
 
 ## Built with
 
-- Groq
-- Live web search
+- Python and Flask
+- Groq (Gemini as fallback)
+- DuckDuckGo search and BeautifulSoup
 - Hosted on Render
