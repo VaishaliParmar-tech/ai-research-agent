@@ -86,6 +86,6 @@ Open the address shown in the terminal, usually `http://127.0.0.1:5000` (Flask) 
 
 ## Built with
 
-- Google Gemini
+- Groq
 - Live web search
 - Hosted on Render
