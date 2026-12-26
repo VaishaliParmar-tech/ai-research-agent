@@ -44,7 +44,7 @@ GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
 # Get a free key in ~30 seconds at: https://console.groq.com/keys
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GROQ_BASE = "https://api.groq.com/openai/v1"
-GROQ_MODEL = os.environ.get("GROQ_MODEL", "").strip() or "llama-3.3-70b-versatile"
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "").strip() or "openai/gpt-oss-120b"
 
 # Cache of the model name that's confirmed to work, so we don't
 # re-probe on every single request.
@@ -311,8 +311,12 @@ def call_groq(prompt):
         "model": GROQ_MODEL,
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.4,
-        "max_tokens": 8192,
+        "max_tokens": 4096,
     }
+    # gpt-oss models reason before answering; keep that short so the
+    # JSON report fits within max_tokens.
+    if GROQ_MODEL.startswith("openai/gpt-oss"):
+        payload["reasoning_effort"] = "low"
     response = requests.post(
         f"{GROQ_BASE}/chat/completions",
         headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
